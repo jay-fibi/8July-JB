@@ -1,0 +1,152 @@
+[
+  {
+    "type": "log",
+    "text": "============================================================",
+    "time": "2026-07-29T16:48:47.652Z"
+  },
+  {
+    "type": "log",
+    "text": "🌐 Page Loaded Successfully",
+    "time": "2026-07-29T16:48:47.654Z"
+  },
+  {
+    "type": "log",
+    "text": "📅 Time: 2026-07-29T16:48:47.642Z",
+    "time": "2026-07-29T16:48:47.655Z"
+  },
+  {
+    "type": "log",
+    "text": "🖥️ User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+    "time": "2026-07-29T16:48:47.655Z"
+  },
+  {
+    "type": "log",
+    "text": "============================================================",
+    "time": "2026-07-29T16:48:47.657Z"
+  },
+  {
+    "type": "log",
+    "text": "✅ All event listeners attached",
+    "time": "2026-07-29T16:48:47.658Z"
+  },
+  {
+    "type": "log",
+    "text": "🎮 Ready for interaction",
+    "time": "2026-07-29T16:48:47.659Z"
+  },
+  {
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "time": "2026-07-29T16:48:47.706Z"
+  },
+  {
+    "type": "log",
+    "text": "============================================================",
+    "time": "2026-07-29T16:48:49.362Z"
+  },
+  {
+    "type": "log",
+    "text": "🔥 TRIGGER BUTTON CLICKED!",
+    "time": "2026-07-29T16:48:49.362Z"
+  },
+  {
+    "type": "log",
+    "text": "============================================================",
+    "time": "2026-07-29T16:48:49.363Z"
+  },
+  {
+    "type": "log",
+    "text": "📝 Regular log message",
+    "time": "2026-07-29T16:48:49.364Z"
+  },
+  {
+    "type": "info",
+    "text": "ℹ️ Info message",
+    "time": "2026-07-29T16:48:49.365Z"
+  },
+  {
+    "type": "warn",
+    "text": "⚠️ Warning message",
+    "time": "2026-07-29T16:48:49.365Z"
+  },
+  {
+    "type": "error",
+    "text": "❌ Error message (simulated)",
+    "time": "2026-07-29T16:48:49.366Z"
+  },
+  {
+    "type": "log",
+    "text": "📦 Object: [object Object]",
+    "time": "2026-07-29T16:48:49.366Z"
+  },
+  {
+    "type": "log",
+    "text": "📋 Array: [array Array]",
+    "time": "2026-07-29T16:48:49.367Z"
+  },
+  {
+    "type": "log",
+    "text": "🧮 Math: 2 + 2 = 4",
+    "time": "2026-07-29T16:48:49.367Z"
+  },
+  {
+    "type": "log",
+    "text": "⏱️ Performance: 1750.60 ms",
+    "time": "2026-07-29T16:48:49.367Z"
+  },
+  {
+    "type": "log",
+    "text": "============================================================",
+    "time": "2026-07-29T16:48:49.368Z"
+  },
+  {
+    "type": "log",
+    "text": "✅ Console logging completed",
+    "time": "2026-07-29T16:48:49.368Z"
+  },
+  {
+    "type": "log",
+    "text": "============================================================",
+    "time": "2026-07-29T16:48:49.368Z"
+  },
+  {
+    "type": "log",
+    "text": "➕ Increment clicked",
+    "time": "2026-07-29T16:48:50.180Z"
+  },
+  {
+    "type": "log",
+    "text": "📊 Counter updated to: 1",
+    "time": "2026-07-29T16:48:50.180Z"
+  },
+  {
+    "type": "log",
+    "text": "➕ Increment clicked",
+    "time": "2026-07-29T16:48:50.492Z"
+  },
+  {
+    "type": "log",
+    "text": "📊 Counter updated to: 2",
+    "time": "2026-07-29T16:48:50.493Z"
+  },
+  {
+    "type": "log",
+    "text": "➕ Item #1 added",
+    "time": "2026-07-29T16:48:50.836Z"
+  },
+  {
+    "type": "log",
+    "text": "📊 Total items: 1",
+    "time": "2026-07-29T16:48:50.837Z"
+  },
+  {
+    "type": "log",
+    "text": "➕ Item #2 added",
+    "time": "2026-07-29T16:48:51.147Z"
+  },
+  {
+    "type": "log",
+    "text": "📊 Total items: 2",
+    "time": "2026-07-29T16:48:51.148Z"
+  }
+]

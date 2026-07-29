@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Output Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; text-align: center; }
+        h2 { color: #666; margin-top: 30px; }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover { background: #45a049; }
+        #counterValue {
+            font-size: 48px;
+            font-weight: bold;
+            color: #4CAF50;
+            text-align: center;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        #itemList {
+            list-style: none;
+            padding: 0;
+        }
+        #itemList li {
+            background: #e8f5e9;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Browser Automation Test Page</h1>
+        
+        <h2>🎯 Console Log Trigger</h2>
+        <button id="triggerBtn">🔥 Trigger Console Logs</button>
+        
+        <h2>🔢 Counter</h2>
+        <div id="counterValue">0</div>
+        <button id="incrementBtn">➕ Increment</button>
+        <button id="decrementBtn">➖ Decrement</button>
+        <button id="resetBtn">🔄 Reset</button>
+        
+        <h2>📝 Dynamic Items</h2>
+        <button id="addItemBtn">➕ Add Item</button>
+        <ul id="itemList"></ul>
+    </div>
+    
+    <script>
+        // Log page load
+        console.log('='.repeat(60));
+        console.log('🌐 Page Loaded Successfully');
+        console.log('📅 Time:', new Date().toISOString());
+        console.log('🖥️ User Agent:', navigator.userAgent);
+        console.log('='.repeat(60));
+        
+        let counter = 0;
+        let itemCount = 0;
+        
+        function updateCounter() {
+            document.getElementById('counterValue').textContent = counter;
+            console.log(`📊 Counter updated to: ${counter}`);
+        }
+        
+        document.getElementById('triggerBtn').addEventListener('click', () => {
+            console.log('='.repeat(60));
+            console.log('🔥 TRIGGER BUTTON CLICKED!');
+            console.log('='.repeat(60));
+            console.log('📝 Regular log message');
+            console.info('ℹ️ Info message');
+            console.warn('⚠️ Warning message');
+            console.error('❌ Error message (simulated)');
+            console.log('📦 Object:', { name: 'Test', value: 123, array: [1, 2, 3] });
+            console.log('📋 Array:', ['Apple', 'Banana', 'Cherry']);
+            console.log('🧮 Math: 2 + 2 =', 2 + 2);
+            console.log('⏱️ Performance:', performance.now().toFixed(2), 'ms');
+            console.log('='.repeat(60));
+            console.log('✅ Console logging completed');
+            console.log('='.repeat(60));
+        });
+        
+        document.getElementById('incrementBtn').addEventListener('click', () => {
+            counter++;
+            console.log('➕ Increment clicked');
+            updateCounter();
+        });
+        
+        document.getElementById('decrementBtn').addEventListener('click', () => {
+            counter--;
+            console.log('➖ Decrement clicked');
+            updateCounter();
+        });
+        
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            console.log(`🔄 Counter reset from ${counter} to 0`);
+            counter = 0;
+            updateCounter();
+        });
+        
+        document.getElementById('addItemBtn').addEventListener('click', () => {
+            itemCount++;
+            const li = document.createElement('li');
+            li.textContent = `Item #${itemCount} - Added at ${new Date().toLocaleTimeString()}`;
+            document.getElementById('itemList').appendChild(li);
+            console.log(`➕ Item #${itemCount} added`);
+            console.log(`📊 Total items: ${itemCount}`);
+        });
+        
+        console.log('✅ All event listeners attached');
+        console.log('🎮 Ready for interaction');
+    </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Output Test Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+        
+        .counter-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .counter-value {
+            font-size: 3em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        #itemList {
+            list-style: none;
+            padding: 0;
+        }
+        
+        #itemList li {
+            background: white;
+            padding: 12px 20px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .status-box {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .info-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="section">
+            <h2>📋 Status</h2>
+            <div class="status-box" id="statusBox">
+                ✅ Page loaded successfully! Ready for automation testing.
+            </div>
+            <div>
+                <span class="info-badge">JavaScript: Active</span>
+                <span class="info-badge">Console: Logging</span>
+                <span class="info-badge">Time: <span id="currentTime"></span></span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🎯 Trigger Console Logs</h2>
+            <p>Click the button below to trigger various console outputs:</p>
+            <div class="button-group">
+                <button id="triggerBtn">🔥 Trigger Console Logs</button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🔢 Interactive Counter</h2>
+            <div class="counter-display">
+                <div class="counter-value" id="counterValue">0</div>
+            </div>
+            <div class="button-group">
+                <button id="incrementBtn">➕ Increment</button>
+                <button id="decrementBtn">➖ Decrement</button>
+                <button id="resetBtn">🔄 Reset</button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📝 Dynamic Items</h2>
+            <p>Add items to see console logging in action:</p>
+            <button id="addItemBtn">➕ Add Item</button>
+            <ul id="itemList"></ul>
+        </div>
+    </div>
+    
+    <script>
+        // Log page load
+        console.log('='.repeat(60));
+        console.log('🌐 Page Loaded: Console Output Test Page');
+        console.log('⏰ Timestamp:', new Date().toISOString());
+        console.log('🔍 User Agent:', navigator.userAgent);
+        console.log('📏 Viewport:', window.innerWidth + 'x' + window.innerHeight);
+        console.log('='.repeat(60));
+        
+        // Update time display
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString();
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+        
+        // Counter functionality
+        let counter = 0;
+        const counterValue = document.getElementById('counterValue');
+        
+        function updateCounter() {
+            counterValue.textContent = counter;
+            console.log(`📊 Counter updated: ${counter}`);
+            
+            // Change color based on value
+            if (counter > 0) {
+                counterValue.style.color = '#4caf50';
+            } else if (counter < 0) {
+                counterValue.style.color = '#f44336';
+            } else {
+                counterValue.style.color = 'white';
+            }
+        }
+        
+        document.getElementById('incrementBtn').addEventListener('click', () => {
+            counter++;
+            console.log('➕ Increment clicked');
+            updateCounter();
+        });
+        
+        document.getElementById('decrementBtn').addEventListener('click', () => {
+            counter--;
+            console.log('➖ Decrement clicked');
+            updateCounter();
+        });
+        
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            const oldValue = counter;
+            counter = 0;
+            console.log(`🔄 Counter reset from ${oldValue} to 0`);
+            updateCounter();
+        
+        // Trigger console logs button
+        document.getElementById('triggerBtn').addEventListener('click', () => {
+            console.log('='.repeat(60));
+            console.log('🔥 TRIGGER BUTTON CLICKED!');
+            console.log('='.repeat(60));
+            
+            // Various types of console logs
+            console.log('📝 This is a regular log message');
+            console.info('ℹ️ This is an info message');
+            console.warn('⚠️ This is a warning message');
+            console.error('❌ This is an error message (simulated)');
+            console.debug('🐛 This is a debug message');
+            
+            // Log objects and arrays
+            console.log('📦 Object example:', {
+                name: 'Test Object',
+                timestamp: new Date().toISOString(),
+                data: [1, 2, 3, 4, 5]
+            });
+            
+            console.log('📋 Array example:', ['Apple', 'Banana', 'Orange', 'Grape']);
+            
+            // Mathematical operations
+            console.log('🧮 Math operations:');
+            console.log('  2 + 2 =', 2 + 2);
+            console.log('  10 * 5 =', 10 * 5);
+            console.log('  Math.PI =', Math.PI);
+            
+            // Performance timing
+            console.log('⏱️ Performance:', performance.now().toFixed(2) + 'ms');
+            
+            // Update status
+            const statusBox = document.getElementById('statusBox');
+            statusBox.textContent = '✅ Console logs triggered successfully at ' + new Date().toLocaleTimeString();
+            statusBox.style.background = '#fff3e0';
+            statusBox.style.borderColor = '#ff9800';
+            statusBox.style.color = '#e65100';
+            
+            setTimeout(() => {
+                statusBox.style.background = '#e8f5e9';
+                statusBox.style.borderColor = '#4caf50';
+                statusBox.style.color = '#2e7d32';
+            }, 2000);
+            
+            console.log('='.repeat(60));
+            console.log('✅ Console logging completed');
+            console.log('='.repeat(60));
+        });
+        
+        // Dynamic item adding
+        let itemCount = 0;
+        document.getElementById('addItemBtn').addEventListener('click', () => {
+            itemCount++;
+            const newItem = document.createElement('li');
+            newItem.textContent = `Item #${itemCount} - Added at ${new Date().toLocaleTimeString()}`;
+            document.getElementById('itemList').appendChild(newItem);
+            
+            console.log(`➕ New item added: Item #${itemCount}`);
+            console.log(`📊 Total items: ${itemCount}`);
+        });
+        
+        // Log when DOM is fully loaded
+        console.log('✅ All event listeners attached successfully');
+        console.log('🎮 Ready for user interaction');
+    </script>
+</body>
+</html>
+
+        });
+
+
+        <h1>🚀 Console Output Test Page</h1>
+        <p class="subtitle">Browser Automation with Console Logging Demo</p>
+
+            transform: translateY(0);
+        }
+
