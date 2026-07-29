@@ -1,0 +1,222 @@
+/* styles.css - CSS styling rules */
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Typography */
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+h2 {
+    color: #34495e;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* Button styles */
+button, .btn {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+button:hover, .btn:hover {
+    background-color: #2980b9;
+}
+
+button:active, .btn:active {
+    transform: scale(0.98);
+}
+
+/* Date display */
+#currentDate {
+    font-weight: bold;
+    color: #e74c3c;
+    font-size: 1.2rem;
+}
+
+/* Counter styles */
+.counter-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    margin: 30px auto;
+    max-width: 400px;
+    text-align: center;
+}
+
+.counter-display {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.counter-value {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.counter-value.positive {
+    color: #27ae60;
+    animation: bounce 0.3s ease;
+}
+
+.counter-value.negative {
+    color: #e74c3c;
+    animation: bounce 0.3s ease;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.counter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.counter-btn {
+    background-color: #fff;
+    color: #667eea;
+    padding: 12px 28px;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.counter-btn:hover {
+    background-color: #667eea;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.counter-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.counter-btn.increment {
+    background-color: #27ae60;
+    color: #fff;
+    border-color: #27ae60;
+}
+
+.counter-btn.increment:hover {
+    background-color: #229954;
+}
+
+.counter-btn.decrement {
+    background-color: #e74c3c;
+    color: #fff;
+    border-color: #e74c3c;
+}
+
+.counter-btn.decrement:hover {
+    background-color: #c0392b;
+}
+
+.counter-btn.reset {
+    background-color: #95a5a6;
+    color: #fff;
+    border-color: #95a5a6;
+}
+
+.counter-btn.reset:hover {
+    background-color: #7f8c8d;
+}
+
+/* Utility classes */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .counter-container {
+        padding: 20px;
+    }
+    
+    .counter-value {
+        font-size: 3rem;
+    }
+    
+    .counter-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .counter-btn {
+        width: 100%;
+    }
+}

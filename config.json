@@ -1,0 +1,49 @@
+{
+  "application": {
+    "name": "My Web Application",
+    "version": "1.0.0",
+    "environment": "development",
+    "port": 3000
+  },
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "myapp_db",
+    "username": "admin",
+    "maxConnections": 10,
+    "ssl": false
+  },
+  "api": {
+    "baseUrl": "https://api.example.com",
+    "timeout": 5000,
+    "retries": 3,
+    "endpoints": {
+      "users": "/api/v1/users",
+      "products": "/api/v1/products",
+      "orders": "/api/v1/orders"
+    }
+  },
+  "features": {
+    "enableLogging": true,
+    "enableCache": true,
+    "enableNotifications": false,
+    "maintenanceMode": false
+  },
+  "security": {
+    "jwtSecret": "your-secret-key-here",
+    "tokenExpiration": "24h",
+    "bcryptRounds": 10,
+    "corsEnabled": true,
+    "allowedOrigins": [
+      "http://localhost:3000",
+      "https://example.com"
+    ]
+  },
+  "logging": {
+    "level": "debug",
+    "format": "json",
+    "destination": "logs/app.log",
+    "maxFileSize": "10MB",
+    "maxFiles": 5
+  }
+}
