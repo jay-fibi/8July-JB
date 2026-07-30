@@ -1,0 +1,20 @@
+{
+  "appName": "Cline Demo App",
+  "version": "1.0.0",
+  "description": "A small demo project scaffolded by Cline.",
+  "author": "Your Name",
+  "settings": {
+    "theme": "light",
+    "language": "en",
+    "debug": true
+  },
+  "features": {
+    "greetingButton": true,
+    "darkMode": false
+  },
+  "paths": {
+    "styles": "css/styles.css",
+    "mainScript": "js/script.js",
+    "helpers": "src/utils/helpers.js"
+  }
+}

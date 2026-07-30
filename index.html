@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cline Demo App</title>
+  <!-- CSS reference -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1 id="app-title">Cline Demo App</h1>
+    <p id="greeting" class="greeting">Loading greeting…</p>
+    <button id="greet-btn" class="btn">Say hello</button>
+    <p class="hint">Tip: open <code>config.json</code> to view the app configuration.</p>
+  </main>
+
+  <!-- JS references: helpers first (defines window.AppHelpers), then the main script -->
+  <script src="src/utils/helpers.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
