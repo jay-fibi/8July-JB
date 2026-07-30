@@ -47,6 +47,7 @@ h1 {
   font-size: 1.1rem;
   color: #374151;
   min-height: 1.5em;
+  transition: color 0.2s ease;
 }
 
 /* Button styles */
@@ -84,4 +85,39 @@ h1 {
   background: #eef2ff;
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
+}
+
+/* Responsive: tighten the card on small screens */
+@media (max-width: 520px) {
+  .container {
+    padding: 1.5rem 1.25rem;
+    margin: 0 1rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+}
+
+/* Dark mode: adapt the palette when the OS prefers dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #111827;
+    --surface-color: #1f2937;
+    --text-color: #f9fafb;
+    --muted-color: #9ca3af;
+  }
+
+  .container {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  }
+
+  .greeting {
+    color: #d1d5db;
+  }
+
+  .hint code {
+    background: #312e81;
+    color: #e0e7ff;
+  }
 }
