@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Console Output Test Page — Cline Demo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f4f5f7;
+      color: #172b4d;
+      margin: 0;
+      padding: 48px 16px;
+      display: flex;
+      justify-content: center;
+      transition: background 0.3s ease;
+    }
+    body.logs-generated { background: #eef4ff; }
+    .container { width: 100%; max-width: 640px; }
+    h1 { color: #0c66e4; margin-top: 0; }
+    h2 { margin-top: 0; font-size: 18px; }
+    .hint { color: #44546f; }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(9, 30, 66, 0.15);
+      padding: 24px 32px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #4338ca; }
+    .btn:focus-visible {
+      outline: 2px solid #0c66e4;
+      outline-offset: 2px;
+    }
+    .status {
+      background: #f1f2f4;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 13px;
+    }
+    .log-list li {
+      border-left: 4px solid #8590a2;
+      background: #f1f2f4;
+      border-radius: 4px;
+      padding: 6px 10px;
+      margin-bottom: 6px;
+    }
+    .log-list li.log-log   { border-color: #0c66e4; }
+    .log-list li.log-info  { border-color: #216e4e; }
+    .log-list li.log-warn  { border-color: #b65c02; background: #fff7e6; }
+    .log-list li.log-error { border-color: #ae2e24; background: #ffeceb; }
+    .badge {
+      display: inline-block;
+      background: #dcfff1;
+      color: #216e4e;
+      border-radius: 12px;
+      padding: 2px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1 id="page-title">Console Output Test Page</h1>
+    <p class="hint">
+      Local test page used by <code>console-demo.js</code> to exercise console
+      output capture: it logs on load and whenever logs are generated.
+    </p>
+
+    <!-- Log generator: produces console.log / info / warn / error entries -->
+    <section class="card" id="generator-section">
+      <h2>1. Console log generator</h2>
+      <button id="log-btn" class="btn" type="button">Generate console logs</button>
+      <p id="log-status" class="status" aria-live="polite">No logs generated yet.</p>
+    </section>
+
+    <!-- On-page mirror of the console output, so the page visibly changes -->
+    <section class="card" id="mirror-section">
+      <h2>2. On-page mirror of console output</h2>
+      <p id="empty-note">Nothing to show yet — generate some logs first.</p>
+      <ul id="log-list" class="log-list"></ul>
+    </section>
+
+    <footer class="card">
+      <span class="badge">Console demo</span>
+      <p>Open DevTools to watch the same messages appear in the real console.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var totalGenerated = 0;
+
+      // Console output produced on page load (captured by the demo in step 1)
+      console.log('[console-page] Page loaded at ' + new Date().toISOString());
+      console.info('[console-page] window.generateConsoleLogs(count) is available');
+
+      /**
+       * Emits `count` console messages of rotating severity
+       * (log -> info -> warn -> error) and mirrors each message
+       * into the on-page list so the page visibly changes.
+       */
+      function generateConsoleLogs(count) {
+        count = typeof count === 'number' && count > 0 ? count : 3;
+        var types = ['log', 'info', 'warn', 'error'];
+        var list = document.getElementById('log-list');
+        var emptyNote = document.getElementById('empty-note');
+        var status = document.getElementById('log-status');
+
+        for (var i = 0; i < count; i += 1) {
+          totalGenerated += 1;
+          var type = types[(totalGenerated - 1) % types.length];
+          var message =
+            '[console-page] ' + type.toUpperCase() + ' message #' +
+            totalGenerated + ' — generated at ' + new Date().toISOString();
+
+          // The actual console output the demo captures
+          console[type](message);
+
+          // Mirror on the page so screenshots show a visible change
+          var item = document.createElement('li');
+          item.className = 'log-' + type;
+          item.textContent = message;
+          list.appendChild(item);
+        }
+
+        if (emptyNote) emptyNote.hidden = true;
+        status.textContent = 'Generated ' + totalGenerated + ' console messages so far.';
+        status.setAttribute('data-log-count', String(totalGenerated));
+        document.body.classList.add('logs-generated');
+        return totalGenerated;
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('log-btn').addEventListener('click', function () {
+          generateConsoleLogs(3);
+        });
+      });
+
+      // Exposed so the demo can trigger it via page.evaluate()
+      window.generateConsoleLogs = generateConsoleLogs;
+    })();
+  </script>
+</body>
+</html>

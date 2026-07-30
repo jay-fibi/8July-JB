@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Second Page — Cline Demo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f4f5f7;
+      color: #172b4d;
+      display: flex;
+      justify-content: center;
+      padding: 48px 16px;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(9, 30, 66, 0.15);
+      padding: 32px 40px;
+      max-width: 560px;
+    }
+    h1 { color: #0c66e4; margin-top: 0; }
+    .badge {
+      display: inline-block;
+      background: #dcfff1;
+      color: #216e4e;
+      border-radius: 12px;
+      padding: 2px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Navigation target #2</span>
+    <h1 id="second-page-title">Second Page</h1>
+    <p id="second-page-message">
+      This is a second local page used as a navigation target in the Cline
+      browser-launch demo. If example.com is unreachable, the demo script
+      falls back to this page.
+    </p>
+    <p><a href="../index.html">← Back to the demo app</a></p>
+  </main>
+</body>
+</html>

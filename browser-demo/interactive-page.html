@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Test Page — Cline Demo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f4f5f7;
+      color: #172b4d;
+      margin: 0;
+      padding: 48px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .container { width: 100%; max-width: 640px; }
+    h1 { color: #0c66e4; margin-top: 0; }
+    h2 { margin-top: 0; font-size: 18px; }
+    .hint { color: #44546f; }
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(9, 30, 66, 0.15);
+      padding: 24px 32px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #4338ca; }
+    .btn:focus-visible {
+      outline: 2px solid #0c66e4;
+      outline-offset: 2px;
+    }
+    .status {
+      background: #f1f2f4;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      border: 2px solid #8590a2;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    input[type="text"]:focus {
+      border-color: #0c66e4;
+      outline: none;
+    }
+    .spacer {
+      border: 2px dashed #8590a2;
+      border-radius: 8px;
+      height: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #44546f;
+      font-size: 18px;
+      margin-bottom: 24px;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 20px,
+        #f1f2f4 20px,
+        #f1f2f4 40px
+      );
+    }
+    footer { text-align: center; }
+    .badge {
+      display: inline-block;
+      background: #dcfff1;
+      color: #216e4e;
+      border-radius: 12px;
+      padding: 2px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1 id="page-title">Interactive Test Page</h1>
+    <p class="hint">
+      Local test page used by <code>interactions-demo.js</code> to exercise
+      clicking, typing, form submission and scrolling.
+    </p>
+
+    <!-- Interactive element #1: a button with click feedback -->
+    <section class="card" id="button-section">
+      <h2>1. Button</h2>
+      <button id="action-btn" class="btn" type="button">Click me</button>
+      <p id="click-status" class="status" aria-live="polite">Button not clicked yet.</p>
+    </section>
+
+    <!-- Interactive element #2: a form with a text field -->
+    <section class="card" id="form-section">
+      <h2>2. Form</h2>
+      <form id="demo-form" novalidate>
+        <label for="name-input">Your name</label>
+        <input
+          type="text"
+          id="name-input"
+          name="username"
+          placeholder="e.g. Ada Lovelace"
+          autocomplete="off"
+        />
+        <button type="submit" id="submit-btn" class="btn">Submit</button>
+      </form>
+      <p id="form-result" class="status" aria-live="polite">Form not submitted yet.</p>
+    </section>
+
+    <!-- Tall filler so the page is taller than the viewport -->
+    <section class="spacer" id="spacer">Scroll down to reach the bottom ↓</section>
+
+    <footer class="card" id="page-bottom">
+      <span class="badge">Scroll target</span>
+      <h2>Bottom of the page</h2>
+      <p id="bottom-message">You scrolled all the way down — nice!</p>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      var clickCount = 0;
+      var actionBtn = document.getElementById('action-btn');
+      var clickStatus = document.getElementById('click-status');
+      var form = document.getElementById('demo-form');
+      var nameInput = document.getElementById('name-input');
+      var formResult = document.getElementById('form-result');
+
+      // Button: update the status line on every click
+      actionBtn.addEventListener('click', function () {
+        clickCount += 1;
+        var times = clickCount === 1 ? 'time' : 'times';
+        clickStatus.textContent =
+          'Button clicked ' + clickCount + ' ' + times + '!';
+      });
+
+      // Form: stay on the page and echo the submitted name
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var name = nameInput.value.trim();
+        formResult.textContent = name
+          ? 'Form submitted! Hello, ' + name + '!'
+          : 'Form submitted! (no name entered)';
+        formResult.setAttribute('data-submitted', 'true');
+      });
+    });
+  </script>
+</body>
+</html>

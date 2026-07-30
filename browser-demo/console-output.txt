@@ -1,0 +1,9 @@
+Console output captured from file:///C:/Users/Dell/Desktop/30Jul-JB/browser-demo/console-page.html
+
+ 1. [LOG] [console-page] Page loaded at 2026-07-30T17:07:59.664Z
+ 2. [INFO] [console-page] window.generateConsoleLogs(count) is available
+ 3. [LOG] [console-page] LOG message #1 — generated at 2026-07-30T17:08:00.057Z
+ 4. [INFO] [console-page] INFO message #2 — generated at 2026-07-30T17:08:00.057Z
+ 5. [WARN] [console-page] WARN message #3 — generated at 2026-07-30T17:08:00.057Z
+ 6. [ERROR] [console-page] ERROR message #4 — generated at 2026-07-30T17:08:00.057Z
+ 7. [LOG] [console-page] LOG message #5 — generated at 2026-07-30T17:08:00.057Z
